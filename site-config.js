@@ -35,8 +35,8 @@ window.YLIK = {
   email: "YourLoveisKingSade@gmail.com",
 
   social: {
+    facebook: "https://www.facebook.com/share/187R35kGRA/",
     instagram: "https://www.instagram.com/yourloveiskingsade/",
-    facebook: "",
     tiktok: "",
     youtube: "",
     bandsintown: ""

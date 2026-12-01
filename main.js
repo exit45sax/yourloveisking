@@ -151,7 +151,7 @@
   }).join("");
 
   /* ---------- socials ---------- */
-  var S = C.social || {}, names = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", bandsintown: "Bandsintown" };
+  var S = C.social || {}, names = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", bandsintown: "Bandsintown" };
   $("#socials").innerHTML = Object.keys(names).filter(function (k) { return S[k]; }).map(function (k) {
     return '<a href="' + esc(S[k]) + '" rel="noopener" target="_blank">' + names[k] + "</a>";
   }).join("");
