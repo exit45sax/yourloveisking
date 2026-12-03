@@ -35,17 +35,32 @@
   /* ---------- videos ---------- */
   var vids = (C.videos || []).filter(function (v) { return v && v.id; });
   var posters = ["img/live-stage-wide.webp", "img/justine-sax.webp", "img/live-stage-golden.webp", "img/justine-live.webp", "img/bass-live.webp", "img/live-stage-pink.webp"];
-  function thumb(v, i) { return v.poster || posters[i % posters.length]; }
+  function thumb(v, i) { return v.poster || ("https://i.ytimg.com/vi/" + encodeURIComponent(v.id) + "/maxresdefault.jpg"); }
   function card(v, i, big) {
+    var fb = posters[i % posters.length];
     return '<button type="button" class="vid" data-play="' + i + '" aria-label="Play ' + esc(v.title) + ' with sound">' +
-      '<img src="' + esc(thumb(v, i)) + '" alt="" loading="lazy">' +
+      '<img src="' + esc(thumb(v, i)) + '" alt="" loading="lazy" data-fb="' + esc(fb) + '" data-yt="' + esc(v.poster ? "" : v.id) + '">' +
       '<span class="big-play">' + PLAY + '</span>' +
       '<span class="cap"><small>' + esc(v.subtitle || "") + '</small><b>' + esc(v.title || "") + '</b></span></button>';
   }
   var featured = $("#featured"), grid = $("#videoGrid");
   if (vids.length) {
-    featured.innerHTML = card(vids[0], 0, true);
-    grid.innerHTML = vids.slice(1).map(function (v, i) { return card(v, i + 1); }).join("");
+    var top = Math.min(2, vids.length);
+    featured.innerHTML = vids.slice(0, top).map(function (v, i) { return card(v, i, true); }).join("");
+    if (top > 1) featured.classList.add("two");
+    grid.innerHTML = vids.slice(top).map(function (v, i) { return card(v, i + top); }).join("");
+    if (vids.length <= top) grid.style.display = "none";
+    // YouTube thumbnails: the full-size one only exists for HD uploads (a missing one comes back as a tiny 120 px grey image),
+    // so step down to the standard one, then to a site photo.
+    [].forEach.call(document.querySelectorAll(".vid img[data-yt]"), function (im) {
+      function down() {
+        var id = im.getAttribute("data-yt");
+        if (id && im.src.indexOf("maxresdefault") > -1) im.src = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
+        else if (im.getAttribute("data-fb") && im.src.indexOf(im.getAttribute("data-fb")) < 0) im.src = im.getAttribute("data-fb");
+      }
+      im.addEventListener("error", down);
+      im.addEventListener("load", function () { if (im.naturalWidth > 0 && im.naturalWidth <= 120) down(); });
+    });
   } else {
     // No YouTube links yet: show the silent live loop so the section is never empty.
     featured.innerHTML = '<div class="vid static"><video src="media/hero-loop.mp4" poster="media/hero-poster.jpg" muted loop playsinline autoplay aria-label="Live footage from Nostalgia Fishtown"></video>' +

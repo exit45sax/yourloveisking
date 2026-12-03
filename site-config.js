@@ -7,12 +7,16 @@
 window.YLIK = {
 
   /* VIDEOS — paste the YouTube video ID (the part after "v=" or after "youtu.be/").
-     The first one is the featured video, and also what "Watch with sound" plays. */
+     The first TWO are shown large side by side at the top of "Watch"; the rest go in the row below.
+     The first one is also what the hero's "Watch with sound" button plays.
+     Each card uses the video's YouTube thumbnail (set a custom one in YouTube Studio and the site follows),
+     or add  poster: "img/your-image.webp"  to use your own picture. */
   videos: [
-    { id: "", title: "Booking Reel", subtitle: "Live highlights · Nostalgia Fishtown" },
-    { id: "", title: "Smooth Operator", subtitle: "Full song · Live" },
-    { id: "", title: "Is It a Crime", subtitle: "Full song · Live" },
-    { id: "", title: "No Ordinary Love", subtitle: "Live" }
+    { id: "hYt-YMhvo0o", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
+    { id: "96rpMSselsU", title: "Smooth Operator", subtitle: "Full song · Live" },
+    { id: "9_GAtHq646k", title: "Is It a Crime", subtitle: "Full song · Live" },
+    { id: "4WpG0OBqPfs", title: "The Sweetest Taboo", subtitle: "Full song · Live" },
+    { id: "QVvq-OGMiKQ", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" }
   ],
 
   /* UPCOMING SHOWS — newest last is fine; the site sorts by date and hides past dates.

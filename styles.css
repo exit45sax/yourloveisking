@@ -125,6 +125,9 @@ h2{margin:0;font-weight:300;font-size:clamp(30px,3.4vw,46px);line-height:1.2;let
 
 /* VIDEO */
 .featured{position:relative}
+.featured.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.featured.two .vid .cap b{font-size:clamp(20px,2vw,28px)}
+@media (max-width:760px){.featured.two{grid-template-columns:1fr}}
 .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:#120D0A;text-align:left}
 .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .vid:hover img{transform:scale(1.03)}
