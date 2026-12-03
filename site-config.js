@@ -15,8 +15,8 @@ window.YLIK = {
     { id: "hYt-YMhvo0o", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
     { id: "96rpMSselsU", title: "Smooth Operator", subtitle: "Full song · Live" },
     { id: "9_GAtHq646k", title: "Is It a Crime", subtitle: "Full song · Live" },
-    { id: "4WpG0OBqPfs", title: "The Sweetest Taboo", subtitle: "Full song · Live" },
-    { id: "QVvq-OGMiKQ", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" }
+    { id: "QVvq-OGMiKQ", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" },
+    { id: "4WpG0OBqPfs", title: "The Sweetest Taboo", subtitle: "Full song · Live" }
   ],
 
   /* UPCOMING SHOWS — newest last is fine; the site sorts by date and hides past dates.
