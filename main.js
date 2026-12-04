@@ -75,7 +75,7 @@
     lastFocus = document.activeElement;
     if (v) {
       frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
-        '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     } else {
       frame.innerHTML = '<video src="media/hero-loop.mp4" controls autoplay playsinline></video>';
     }
