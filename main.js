@@ -19,6 +19,24 @@
   menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
   $$("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
+  /* ---------- in-page links ----------
+     Scroll to the section without putting "#book" etc. in the address bar,
+     so refreshing the page starts at the top instead of jumping back down. */
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || e.defaultPrevented) return;
+    var id = a.getAttribute("href").slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  // Arrived with a #section (e.g. from the old /about or /contact addresses): the browser has already
+  // jumped there; once loaded, drop the #section from the address so a refresh starts at the top.
+  if (location.hash) window.addEventListener("load", function () {
+    setTimeout(function () { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }, 300);
+  });
+
   /* ---------- hero video ---------- */
   var hv = $("#heroVideo"), vt = $("#videoToggle");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
