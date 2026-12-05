@@ -93,7 +93,18 @@
     lastFocus = document.activeElement;
     if (v) {
       frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) +
-        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&cc_lang_pref=en&hl=en&enablejsapi=1&origin=' +
+        encodeURIComponent(location.origin) + '" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      // YouTube ignores cc_load_policy=0 and turns captions on by itself (e.g. on phones, or when a video autoplays muted).
+      // For the first ~12 s, keep telling the player to switch captions off; viewers can still turn them on with the CC button afterwards.
+      var yf = frame.querySelector("iframe"), tries = 0;
+      var ccOff = setInterval(function () {
+        if (!yf.isConnected || ++tries > 24) { clearInterval(ccOff); return; }
+        var w = yf.contentWindow; if (!w) return;
+        w.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+        w.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["captions"] }), "*");
+        w.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: ["cc"] }), "*");
+      }, 500);
     } else {
       frame.innerHTML = '<video src="media/hero-loop.mp4" controls autoplay playsinline></video>';
     }
