@@ -69,12 +69,13 @@
     grid.innerHTML = vids.slice(top).map(function (v, i) { return card(v, i + top); }).join("");
     if (vids.length <= top) grid.style.display = "none";
     // YouTube thumbnails: the full-size one only exists for HD uploads (a missing one comes back as a tiny 120 px grey image),
-    // so step down to the standard one, then to a site photo.
+    // so step down to the standard one, then to a site photo (only then is the site's own title shown on the card,
+    // because the custom YouTube thumbnails already carry the song title).
     [].forEach.call(document.querySelectorAll(".vid img[data-yt]"), function (im) {
       function down() {
         var id = im.getAttribute("data-yt");
         if (id && im.src.indexOf("maxresdefault") > -1) im.src = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
-        else if (im.getAttribute("data-fb") && im.src.indexOf(im.getAttribute("data-fb")) < 0) im.src = im.getAttribute("data-fb");
+        else if (im.getAttribute("data-fb") && im.src.indexOf(im.getAttribute("data-fb")) < 0) { im.src = im.getAttribute("data-fb"); im.parentNode.classList.add("fb"); }
       }
       im.addEventListener("error", down);
       im.addEventListener("load", function () { if (im.naturalWidth > 0 && im.naturalWidth <= 120) down(); });
