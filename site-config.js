@@ -12,9 +12,9 @@ window.YLIK = {
      Each card uses the video's YouTube thumbnail (set a custom one in YouTube Studio and the site follows),
      or add  poster: "img/your-image.webp"  to use your own picture. */
   videos: [
-    { id: "PgEiJvP5_U8", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
+    { id: "IBlLUmHD4Iw", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
     { id: "N6HYRCzAu_0", title: "Smooth Operator", subtitle: "Full song · Live" },
-    { id: "x5xxM8y503M", title: "Is It a Crime", subtitle: "Full song · Live" },
+    { id: "Dc0JrwyTrYM", title: "Is It a Crime", subtitle: "Full song · Live" },
     { id: "sR2dgBimpDA", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" },
     { id: "TeimTq9ZPSs", title: "The Sweetest Taboo", subtitle: "Full song · Live" }
   ],
