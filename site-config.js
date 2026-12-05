@@ -12,11 +12,11 @@ window.YLIK = {
      Each card uses the video's YouTube thumbnail (set a custom one in YouTube Studio and the site follows),
      or add  poster: "img/your-image.webp"  to use your own picture. */
   videos: [
-    { id: "S5_bu6yrvEY", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
+    { id: "PgEiJvP5_U8", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
     { id: "N6HYRCzAu_0", title: "Smooth Operator", subtitle: "Full song · Live" },
-    { id: "9_GAtHq646k", title: "Is It a Crime", subtitle: "Full song · Live" },
-    { id: "QVvq-OGMiKQ", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" },
-    { id: "4WpG0OBqPfs", title: "The Sweetest Taboo", subtitle: "Full song · Live" }
+    { id: "x5xxM8y503M", title: "Is It a Crime", subtitle: "Full song · Live" },
+    { id: "sR2dgBimpDA", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" },
+    { id: "TeimTq9ZPSs", title: "The Sweetest Taboo", subtitle: "Full song · Live" }
   ],
 
   /* UPCOMING SHOWS — newest last is fine; the site sorts by date and hides past dates.
