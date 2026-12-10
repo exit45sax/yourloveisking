@@ -192,7 +192,7 @@
     var d = new Date(s.date + "T12:00:00");
     return '<div class="show"><div class="show-date">' + MON[d.getMonth()] + " " + d.getDate() + '<br><small style="font-size:13px;color:#BFB1A0">' + d.getFullYear() + '</small></div>' +
       '<div class="show-info"><b>' + esc(s.venue) + '</b><span>' + esc(s.city) + (s.time ? " · " + esc(s.time) : "") + '</span></div>' +
-      (s.tickets ? '<a class="btn btn-line" href="' + esc(s.tickets) + '" rel="noopener" target="_blank">Tickets</a>' : "") + '</div>';
+      (s.tickets ? '<a class="btn btn-line" href="' + esc(s.tickets) + '" rel="noopener" target="_blank">' + esc(s.button || "Tickets") + '</a>' : "") + '</div>';
   }).join("");
 
   /* ---------- socials ---------- */

@@ -20,8 +20,11 @@ window.YLIK = {
   ],
 
   /* UPCOMING SHOWS — newest last is fine; the site sorts by date and hides past dates.
-     Example: { date: "2027-02-13", venue: "Venue name", city: "Philadelphia, PA", tickets: "https://..." } */
-  shows: [],
+     Example: { date: "2027-02-13", venue: "Venue name", city: "Philadelphia, PA", tickets: "https://..." }
+     Optional button: "Reserve a table" changes the button text (default "Tickets"). */
+  shows: [
+    { date: "2027-02-25", venue: "Ristorante LUCCA & Piano Lounge", city: "Bordentown, NJ", time: "7:00 PM · Dinner & show", tickets: "https://www.opentable.com/r/ristorante-lucca-and-piano-lounge-bordentown", button: "Reserve a table" }
+  ],
 
   /* PRESS KIT — link each file once it's uploaded (put PDFs in the /press folder).
      Empty = the card shows "Request" and opens an email instead. */
