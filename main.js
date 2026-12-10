@@ -195,6 +195,18 @@
       (s.tickets ? '<a class="btn btn-line" href="' + esc(s.tickets) + '" rel="noopener" target="_blank">' + esc(s.button || "Tickets") + '</a>' : "") + '</div>';
   }).join("");
 
+  /* ---------- next show bar ---------- */
+  if (shows.length) {
+    var n = shows[0], nd = new Date(n.date + "T12:00:00");
+    var DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    $("#nextInfo").innerHTML = "<b class=\"next-date\">" + DAY[nd.getDay()] + " " + MON[nd.getMonth()] + " " + nd.getDate() + "</b>" +
+      '<span class="sep hide-sm">·</span><span class="line2">' + esc(n.venue) + "</span>" + '<span class="sep hide-sm">·</span><span class="line2">' + esc(n.city) + "</span>";
+    var cta = $("#nextCta");
+    if (n.tickets) { cta.href = n.tickets; cta.target = "_blank"; cta.rel = "noopener"; cta.textContent = n.button || "Tickets"; }
+    else { cta.href = "#dates"; cta.textContent = "Details"; }
+    $("#nextShow").hidden = false;
+  }
+
   /* ---------- socials ---------- */
   var S = C.social || {}, names = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", bandsintown: "Bandsintown" };
   $("#socials").innerHTML = Object.keys(names).filter(function (k) { return S[k]; }).map(function (k) {

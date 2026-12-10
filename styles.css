@@ -270,3 +270,16 @@ body.locked{overflow:hidden}
 .vid:not(.static):not(.fb) .big-play,.video-grid .vid:not(.static):not(.fb) .big-play{left:clamp(14px,2vw,24px);top:auto;bottom:clamp(14px,2vw,24px);transform:none;width:clamp(48px,4.4vw,60px);height:clamp(48px,4.4vw,60px);background:rgba(10,8,6,.45)}
 .vid:not(.static):not(.fb):hover .big-play{background:rgba(10,8,6,.65)}
 .video-grid .vid:not(.static):not(.fb) .big-play{left:10px;bottom:10px;width:40px;height:40px}
+
+/* NEXT SHOW BAR */
+.next-show{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.next-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;padding-top:18px;padding-bottom:18px;text-align:center}
+.next-kicker{font-size:11.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.next-info{color:var(--ink);font-size:16px;letter-spacing:.02em}
+.next-info b{font-weight:700}
+.next-info .sep{color:var(--faint);margin:0 8px}
+.next-actions{display:inline-flex;align-items:center;gap:18px}
+.btn-sm{min-height:40px;padding:0 20px;font-size:12px}
+.next-all{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.next-all:hover{color:var(--gold)}
+@media (max-width:640px){.next-inner{flex-direction:column;gap:8px}.next-info .sep.hide-sm{display:none}.next-info .line2,.next-info .next-date{display:block}.next-info{line-height:1.45}}
