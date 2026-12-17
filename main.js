@@ -242,19 +242,21 @@
     var subject = "Booking inquiry — " + (val("organization") || val("name"));
     var lines = ["Name: " + val("name"), "Email: " + val("email"), "Phone: " + val("phone"), "Venue / organization: " + val("organization"),
       "I am a: " + val("role"), "Event date: " + val("event_date"), "", val("message")];
-    if (!C.web3formsKey) {
+    if (!C.formspree && !C.web3formsKey) {
       window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
       status.textContent = "Your email app should open with the inquiry filled in — just press send.";
       return;
     }
     send.disabled = true; send.textContent = "Sending…";
-    fetch("https://api.web3forms.com/submit", {
+    var data = { name: val("name"), email: val("email"), phone: val("phone"), organization: val("organization"), role: val("role"),
+      event_date: val("event_date"), message: val("message") };
+    if (C.formspree) { data._subject = subject; }
+    else { data.access_key = C.web3formsKey; data.subject = subject; data.from_name = "YourLoveisKing.com"; data.replyto = val("email"); }
+    fetch(C.formspree || "https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: C.web3formsKey, subject: subject, from_name: "YourLoveisKing.com", replyto: val("email"),
-        name: val("name"), email: val("email"), phone: val("phone"), organization: val("organization"), role: val("role"),
-        event_date: val("event_date"), message: val("message") })
+      body: JSON.stringify(data)
     }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.success) throw new Error(j.message || "Send failed");
+      if (!(j.success || j.ok)) throw new Error(j.message || "Send failed");
       form.reset(); status.className = "form-status ok";
       status.textContent = "Thank you — your inquiry is on its way. Expect a reply within one business day.";
     }).catch(function () {

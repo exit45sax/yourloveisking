@@ -27,25 +27,29 @@ window.YLIK = {
   ],
 
   /* PRESS KIT — link each file once it's uploaded (put PDFs in the /press folder).
-     Empty = the card shows "Request" and opens an email instead. */
+     Empty = the card shows "Request" and opens an email instead.
+     Stage plot and rider stay empty on purpose: they are sent by email on request only. */
   presskit: {
-    onesheet: "",
+    onesheet: "press/YLIK-One-Sheet.pdf",
     stageplot: "",
     rider: "",
-    photos: ""
+    photos: "press/YLIK-Press-Photos.zip"
   },
 
   /* BOOKING FORM — free Web3Forms access key (web3forms.com: enter the band email, the key is emailed to you).
      Empty = the form opens the visitor's email app with everything filled in. */
   web3formsKey: "",
 
+  /* Or a Formspree form address, like "https://formspree.io/f/abcdwxyz" (same service as the LakeHouse site). Used first if both are set. */
+  formspree: "https://formspree.io/f/xpprjwey",
+
   email: "YourLoveisKingSade@gmail.com",
 
   social: {
     facebook: "https://www.facebook.com/share/187R35kGRA/",
     instagram: "https://www.instagram.com/yourloveiskingsade/",
-    tiktok: "",
-    youtube: "",
-    bandsintown: ""
+    tiktok: "https://www.tiktok.com/@yourloveiskingsade",
+    youtube: "https://www.youtube.com/@YourLoveisKing-ATributetoSade",
+    bandsintown: "https://www.bandsintown.com/a/15659969"
   }
 };
