@@ -24,7 +24,8 @@ window.YLIK = {
      Example: { date: "2027-02-13", venue: "Venue name", city: "Philadelphia, PA", tickets: "https://..." }
      Optional button: "Reserve a table" changes the button text (default "Tickets"). */
   shows: [
-    { date: "2027-02-25", venue: "Ristorante LUCCA & Piano Lounge", city: "Bordentown, NJ", time: "7:00 PM · Dinner & show", tickets: "https://www.opentable.com/r/ristorante-lucca-and-piano-lounge-bordentown", button: "Reserve a table" }
+    { date: "2027-02-25", venue: "Ristorante LUCCA & Piano Lounge", city: "Bordentown, NJ", time: "7:00 PM · Dinner & show", tickets: "https://www.opentable.com/r/ristorante-lucca-and-piano-lounge-bordentown", button: "Reserve a table" },
+    { date: "2027-03-24", venue: "118 North", city: "Wayne, PA", time: "Doors 5:30 PM · Show 7:30 PM · 21+", tickets: "TICKET_LINK_FROM_RISING_SUN" }
   ],
 
   /* PRESS KIT — link each file once it's uploaded (put PDFs in the /press folder).
