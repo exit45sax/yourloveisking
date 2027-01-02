@@ -14,8 +14,8 @@ window.YLIK = {
   videos: [
     { id: "IBlLUmHD4Iw", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
     { id: "h0mziRKKqVk", title: "Smooth Operator", subtitle: "Full song · Live" },
-    { id: "TeimTq9ZPSs", title: "The Sweetest Taboo", subtitle: "Full song · Live" },
     { id: "sR2dgBimpDA", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" },
+    { id: "TeimTq9ZPSs", title: "The Sweetest Taboo", subtitle: "Full song · Live" },
     { id: "Jb3jX0TqfIE", title: "Your Love Is King", subtitle: "Live film · Nostalgia Fishtown" },
     { id: "Dc0JrwyTrYM", title: "Is It a Crime", subtitle: "Full song · Live" }
   ],
