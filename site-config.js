@@ -13,10 +13,10 @@ window.YLIK = {
      or add  poster: "img/your-image.webp"  to use your own picture. */
   videos: [
     { id: "IBlLUmHD4Iw", title: "Live Highlights", subtitle: "Booking reel · Nostalgia Fishtown" },
-    { id: "Jb3jX0TqfIE", title: "Your Love Is King", subtitle: "Live film · Nostalgia Fishtown" },
     { id: "N6HYRCzAu_0", title: "Smooth Operator", subtitle: "Full song · Live" },
-    { id: "Dc0JrwyTrYM", title: "Is It a Crime", subtitle: "Full song · Live" },
     { id: "TeimTq9ZPSs", title: "The Sweetest Taboo", subtitle: "Full song · Live" },
+    { id: "Jb3jX0TqfIE", title: "Your Love Is King", subtitle: "Live film · Nostalgia Fishtown" },
+    { id: "Dc0JrwyTrYM", title: "Is It a Crime", subtitle: "Full song · Live" },
     { id: "sR2dgBimpDA", title: "Live Highlights Vol. 2", subtitle: "Booking reel · Nostalgia Fishtown" }
   ],
 
